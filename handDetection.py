@@ -2,9 +2,16 @@ import cv2
 print(cv2.__version__)
 import mediapipe as mp
 import time
+import serial
 
 from mediapipe.tasks import python
 from mediapipe.tasks.python import vision
+
+esp32 = serial.Serial(
+    port="/dev/cu.usbserial-0001",
+    baudrate=9600,
+    timeout=1
+)
 
 MODEL_PATH = "models/hand_landmarker.task"
 base_options = python.BaseOptions(model_asset_path=MODEL_PATH)
