@@ -12,6 +12,7 @@ esp32 = serial.Serial(
     baudrate=9600,
     timeout=1
 )
+# esp32.write(b'3\n')
 
 MODEL_PATH = "models/hand_landmarker.task"
 base_options = python.BaseOptions(model_asset_path=MODEL_PATH)
@@ -88,7 +89,9 @@ while True:
                     middle_up+
                     ring_up+
                     pinky_up
+                    
                 )
+        esp32.write(f"{fingers_count}\n".encode())
         
         print("Fingers count:", fingers_count)
 
@@ -116,6 +119,7 @@ while True:
         # print("Index finger up:", index_up)
     else:
         print("No hand landmarks detected")
+        esp32.write(b'0\n')
 
     
     
@@ -129,3 +133,4 @@ print(vision.HandLandmarksConnections.HAND_CONNECTIONS)
     
 camera.release()
 cv2.destroyAllWindows()
+esp32.close()
