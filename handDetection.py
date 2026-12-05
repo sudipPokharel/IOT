@@ -91,7 +91,7 @@ while True:
                     pinky_up
                     
                 )
-        esp32.write(f"{fingers_count}\n".encode())
+        esp32.write(f"G:{fingers_count}\n".encode())
         
         print("Fingers count:", fingers_count)
 
